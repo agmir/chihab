@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Avenir Next", "SF Pro Rounded", "Segoe UI", "Tahoma", "Noto Sans Arabic", "Geeza Pro", system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overscroll-behavior-y: contain;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes pal-breathe {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-4px) scaleY(1.025);
+  }
+}
+
+@keyframes pal-bounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  30% {
+    transform: translateY(-16px) scale(1.06, 0.96);
+  }
+  60% {
+    transform: translateY(2px) scale(0.97, 1.03);
+  }
+}
+
+@keyframes pal-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes pal-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pal-check-pop {
+  0% {
+    transform: scale(0.75);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-12px) rotate(0deg) scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110px) rotate(320deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.animate-pal-breathe {
+  animation: pal-breathe 3.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-pal-bounce {
+  animation: pal-bounce 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center bottom;
+}
+
+.animate-pal-blink {
+  animation: pal-blink 4.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.animate-pal-float {
+  animation: pal-float 3.8s ease-in-out infinite;
+}
+
+.animate-check-pop {
+  animation: pal-check-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-confetti {
+  animation: confetti-fall 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pal-breathe,
+  .animate-pal-bounce,
+  .animate-pal-blink,
+  .animate-pal-float,
+  .animate-check-pop,
+  .animate-confetti {
+    animation: none !important;
+  }
+}

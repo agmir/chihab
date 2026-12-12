@@ -1,0 +1,6 @@
+{
+  "name": "HabiPal",
+  "description": "A cozy companion habit tracker where your virtual creature grows with your daily routines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
