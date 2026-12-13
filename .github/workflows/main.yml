@@ -23,7 +23,7 @@ jobs:
         run: npm run build
 
       - name: Add Capacitor Android
-        run: npx cap add android --force
+        run: npx cap add android
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -37,6 +37,7 @@ jobs:
       - name: Build Android Release
         run: |
           cd android
+          chmod +x ./gradlew
           ./gradlew assembleRelease
 
       - name: Upload APK
